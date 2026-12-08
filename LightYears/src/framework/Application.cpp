@@ -25,23 +25,47 @@ namespace ly
 					m_window.close();
 				}
 			}
-			accumualatedTime += m_tickClock.restart().asSeconds();
+			float frameDeltaTime{ m_tickClock.restart().asSeconds() };
+			accumualatedTime += frameDeltaTime;
+			//accumualatedTime += m_tickClock.restart().asSeconds();
 			while (accumualatedTime > targetDeltaTime)
 			{
 				accumualatedTime -= targetDeltaTime;
-				Tick(targetDeltaTime);
-				Render();
+				TickInternal(targetDeltaTime);
+				RenderInternal();
 			}
+			std::cout << "ticking at framerate: " << 1.f / frameDeltaTime << '\n';
 		}
 	}
 
-	void Application::Tick(float deltaTime)
+	void Application::TickInternal(float deltaTime)
 	{
-		std::cout << "ticking at framerate: " << 1.f / deltaTime << '\n';
+		Tick(deltaTime);
+		//std::cout << "ticking at framerate: " << 1.f / deltaTime << '\n';
+	}
+
+	void Application::RenderInternal()
+	{
+		m_window.clear();
+
+		Render();
+
+		m_window.display();
 	}
 
 	void Application::Render()
 	{
+		sf::RectangleShape rect{ sf::Vector2f{ 100, 100 } };
+		rect.setFillColor(sf::Color::Green);
+		rect.setOrigin({ 50, 50 });
+		rect.setPosition({ m_window.getSize().x / 2.f, m_window.getSize().y / 2.f });
+		m_window.draw(rect);
+	}
+
+	void Application::Tick(float deltaTime)
+	{
 
 	}
+
+	
 }
