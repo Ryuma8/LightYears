@@ -1,5 +1,5 @@
-#include <iostream>
 #include "framework/Application.hpp"
+#include "framework/Core.hpp"
 
 namespace ly
 {
@@ -34,7 +34,7 @@ namespace ly
 				TickInternal(targetDeltaTime);
 				RenderInternal();
 			}
-			std::cout << "ticking at framerate: " << 1.f / frameDeltaTime << '\n';
+			LOG("ticking at framerate: %f", 1.f / frameDeltaTime);
 		}
 	}
 
