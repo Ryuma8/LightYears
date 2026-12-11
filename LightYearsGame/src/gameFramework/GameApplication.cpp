@@ -1,4 +1,5 @@
 #include "gameFramework/GameApplication.hpp"
+#include "framework/World.hpp"
 
 ly::Application* GetApplication()
 {
@@ -7,5 +8,8 @@ ly::Application* GetApplication()
 
 namespace ly
 {
-
+	GameApplication::GameApplication()
+	{
+		LoadWorld<World>();
+	}
 }

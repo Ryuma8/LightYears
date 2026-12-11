@@ -1,12 +1,14 @@
 #include "framework/Application.hpp"
 #include "framework/Core.hpp"
+#include "framework/World.hpp"
 
 namespace ly
 {
 	Application::Application()
 		: m_window{ sf::VideoMode({ 1280, 1024 }), "Light Years" },
 		m_targetFrameRate{60.f},
-		m_tickClock{}
+		m_tickClock{},
+		currentWorld{nullptr}
 	{
 		 
 	}
@@ -34,14 +36,19 @@ namespace ly
 				TickInternal(targetDeltaTime);
 				RenderInternal();
 			}
-			LOG("ticking at framerate: %f", 1.f / frameDeltaTime);
+			//LOG("ticking at framerate: %f", 1.f / frameDeltaTime);
 		}
 	}
 
 	void Application::TickInternal(float deltaTime)
 	{
 		Tick(deltaTime);
-		//std::cout << "ticking at framerate: " << 1.f / deltaTime << '\n';
+
+		if (currentWorld)
+		{
+			currentWorld->BeginPlayInternal();
+			currentWorld->TickInternal(deltaTime);
+		}
 	}
 
 	void Application::RenderInternal()
