@@ -1,5 +1,6 @@
 #include "gameFramework/GameApplication.hpp"
 #include "framework/World.hpp"
+#include "framework/Actor.hpp"
 
 ly::Application* GetApplication()
 {
@@ -10,6 +11,7 @@ namespace ly
 {
 	GameApplication::GameApplication()
 	{
-		LoadWorld<World>();
+		weak<World> newWorld = LoadWorld<World>();
+		newWorld.lock()->SpawnActor<Actor>();
 	}
 }

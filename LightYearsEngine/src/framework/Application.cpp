@@ -5,10 +5,10 @@
 namespace ly
 {
 	Application::Application()
-		: m_window{ sf::VideoMode({ 1280, 1024 }), "Light Years" },
-		m_targetFrameRate{60.f},
-		m_tickClock{},
-		currentWorld{nullptr}
+		: m_window{ sf::VideoMode({ 1280, 1024 }), "Light Years" }
+		, m_targetFrameRate{60.f}
+		, m_tickClock{}
+		, currentWorld{nullptr}
 	{
 		 
 	}
@@ -46,7 +46,6 @@ namespace ly
 
 		if (currentWorld)
 		{
-			currentWorld->BeginPlayInternal();
 			currentWorld->TickInternal(deltaTime);
 		}
 	}

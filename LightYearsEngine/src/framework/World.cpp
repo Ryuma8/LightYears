@@ -1,11 +1,14 @@
 #include "framework/World.hpp"
 #include "framework/Core.hpp"
+#include "framework/Actor.hpp"
 
 namespace ly
 {
 	World::World(Application* owningApp)
-		: m_owningApp{owningApp},
-		  m_BeganPlay{false}
+		: m_owningApp{owningApp}
+		, m_BeganPlay{false}
+		, m_actors{}
+		, m_pendingActors{}
 	{
 
 	}
@@ -21,6 +24,18 @@ namespace ly
 
 	void World::TickInternal(float deltaTime)
 	{
+		for (shared<Actor> actor : m_pendingActors)
+		{
+			m_actors.push_back(actor);
+			actor->BeginPlayInternal();
+		}
+		m_pendingActors.clear();
+
+		for (shared<Actor> actor : m_actors)
+		{
+			actor->Tick(deltaTime);
+		}
+
 		Tick(deltaTime);
 	}
 
