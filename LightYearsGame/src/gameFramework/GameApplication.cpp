@@ -13,5 +13,19 @@ namespace ly
 	{
 		weak<World> newWorld = LoadWorld<World>();
 		newWorld.lock()->SpawnActor<Actor>();
+		m_actorToDestroy = newWorld.lock()->SpawnActor<Actor>();
+		m_counter = 0;
+	}
+
+	void GameApplication::Tick(float deltaTime)
+	{
+		m_counter += deltaTime;
+		if (m_counter > 2.f)
+		{
+			if (!m_actorToDestroy.expired())
+			{
+				m_actorToDestroy.lock()->Destroy();
+			}
+		}
 	}
 }

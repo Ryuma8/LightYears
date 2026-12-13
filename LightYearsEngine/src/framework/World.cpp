@@ -31,9 +31,17 @@ namespace ly
 		}
 		m_pendingActors.clear();
 
-		for (shared<Actor> actor : m_actors)
+		for (auto iter = m_actors.begin(); iter != m_actors.end(); )
 		{
-			actor->Tick(deltaTime);
+			if (iter->get()->IsPendingDestroy())
+			{
+				iter = m_actors.erase(iter);
+			}
+			else
+			{
+				iter->get()->Tick(deltaTime);
+				++iter;
+			}
 		}
 
 		Tick(deltaTime);
