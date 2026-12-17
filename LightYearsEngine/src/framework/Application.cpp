@@ -62,11 +62,15 @@ namespace ly
 
 	void Application::Render()
 	{
-		sf::RectangleShape rect{ sf::Vector2f{ 100, 100 } };
-		rect.setFillColor(sf::Color::Green);
-		rect.setOrigin({ 50, 50 });
-		rect.setPosition({ m_window.getSize().x / 2.f, m_window.getSize().y / 2.f });
-		m_window.draw(rect);
+		if(currentWorld)
+		{
+			currentWorld->Render(m_window);
+		}
+		//sf::RectangleShape rect{ sf::Vector2f{ 100, 100 } };
+		//rect.setFillColor(sf::Color::Green);
+		//rect.setOrigin({ 50, 50 });
+		//rect.setPosition({ m_window.getSize().x / 2.f, m_window.getSize().y / 2.f });
+		//m_window.draw(rect);
 	}
 
 	void Application::Tick(float deltaTime)

@@ -2,7 +2,6 @@
 #include <SFML/Graphics.hpp>
 #include "framework/Object.hpp"
 #include "framework/Core.hpp"
-#include <optional>
 
 namespace ly
 {
@@ -13,15 +12,16 @@ namespace ly
 		Actor(World* owningWorld, const std::string& texturePath = "");
 		virtual ~Actor();
 		void BeginPlayInternal();
+		void TickInternal(float deltaTime);
 		virtual void BeginPlay();
 		virtual void Tick(float deltaTime);
-
+		void SetTexture(const std::string& texturePath);
+		void Render(sf::RenderWindow& window);
 	private:
 		World* m_owningWorld{};
 		bool m_hasBeganPlay{};
 
 		sf::Texture m_texture{};
 		sf::Sprite m_sprite{m_texture};
-		// std::optional<sf::Sprite> m_sprite{};
 	};
 }

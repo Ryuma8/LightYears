@@ -15,6 +15,7 @@ namespace ly
 		weak<World> newWorld = LoadWorld<World>();
 		newWorld.lock()->SpawnActor<Actor>();
 		m_actorToDestroy = newWorld.lock()->SpawnActor<Actor>();
+		m_actorToDestroy.lock()->SetTexture("C:/LightYears/LightYearsGame/assets/SpaceShooterRedux/PNG/playerShip1_blue.png");
 		m_counter = 0;
 	}
 

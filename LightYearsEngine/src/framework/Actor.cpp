@@ -1,5 +1,6 @@
 #include "framework/Actor.hpp"
 #include "framework/Core.hpp"
+#include <iostream>
 
 namespace ly
 {
@@ -9,7 +10,7 @@ namespace ly
 		, m_texture{}
 		, m_sprite{m_texture}
 	{
-
+		SetTexture(texturePath);
 	}
 
 	Actor::~Actor()
@@ -26,6 +27,14 @@ namespace ly
 		}
 	}
 
+	void Actor::TickInternal(float deltaTime)
+	{
+		if (!IsPendingDestroy())
+		{
+			Tick(deltaTime);
+		}
+	}
+
 	void Actor::BeginPlay()
 	{
 		LOG("Actor begin play");
@@ -38,7 +47,27 @@ namespace ly
 
 	void Actor::SetTexture(const std::string& texturePath)
 	{
-		m_texture.loadFromFile(texturePath);
-		m_sprite.setTexture(m_texture);
+		if (texturePath.empty())
+		{
+			return;
+		}
+
+		if (!m_texture.loadFromFile(texturePath))
+		{
+			std::cerr << "Texture loading error!";
+			return;
+		}
+
+		m_sprite.setTexture(m_texture, true);
+	}
+
+	void Actor::Render(sf::RenderWindow& window)
+	{
+		if (IsPendingDestroy())
+		{
+			return;
+		}
+
+		window.draw(m_sprite);
 	}
 }
