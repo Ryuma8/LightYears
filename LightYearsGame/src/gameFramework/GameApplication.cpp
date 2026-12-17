@@ -10,7 +10,8 @@ ly::Application* GetApplication()
 namespace ly
 {
 	GameApplication::GameApplication()
-	{
+		: Application{1280, 1080, "Light Years", sf::Style::Titlebar | sf::Style::Close }
+	{	
 		weak<World> newWorld = LoadWorld<World>();
 		newWorld.lock()->SpawnActor<Actor>();
 		m_actorToDestroy = newWorld.lock()->SpawnActor<Actor>();

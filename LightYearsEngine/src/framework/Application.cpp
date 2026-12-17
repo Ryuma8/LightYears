@@ -4,14 +4,15 @@
 
 namespace ly
 {
-	Application::Application()
-		: m_window{ sf::VideoMode({ 1280, 1024 }), "Light Years" }
-		, m_targetFrameRate{60.f}
+	Application::Application(unsigned int windowWidth, unsigned int windowHeight, const std::string& title, std::uint32_t style)
+		: m_window{ sf::VideoMode({ windowWidth, windowHeight }), title, style }
+		, m_targetFrameRate{ 60.f }
 		, m_tickClock{}
-		, currentWorld{nullptr}
+		, currentWorld{ nullptr }
 	{
-		 
+
 	}
+
 	void Application::Run()
 	{
 		m_tickClock.restart();

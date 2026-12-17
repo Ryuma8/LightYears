@@ -3,9 +3,11 @@
 
 namespace ly
 {
-	Actor::Actor(World* owningWorld)
+	Actor::Actor(World* owningWorld, const std::string& texturePath)
 		: m_owningWorld{owningWorld}
 		, m_hasBeganPlay{false}
+		, m_texture{}
+		, m_sprite{m_texture}
 	{
 
 	}
@@ -32,5 +34,11 @@ namespace ly
 	void Actor::Tick(float deltaTime)
 	{
 		LOG("Actor Ticking");
+	}
+
+	void Actor::SetTexture(const std::string& texturePath)
+	{
+		m_texture.loadFromFile(texturePath);
+		m_sprite.setTexture(m_texture);
 	}
 }
