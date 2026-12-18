@@ -1,6 +1,7 @@
 #include "gameFramework/GameApplication.hpp"
 #include "framework/World.hpp"
 #include "framework/Actor.hpp"
+#include "config.hpp"
 
 ly::Application* GetApplication()
 {
@@ -15,7 +16,7 @@ namespace ly
 		weak<World> newWorld = LoadWorld<World>();
 		newWorld.lock()->SpawnActor<Actor>();
 		m_actorToDestroy = newWorld.lock()->SpawnActor<Actor>();
-		m_actorToDestroy.lock()->SetTexture("C:/LightYears/LightYearsGame/assets/SpaceShooterRedux/PNG/playerShip1_blue.png");
+		m_actorToDestroy.lock()->SetTexture(GetResourceDir() + "SpaceShooterRedux/PNG/playerShip1_blue.png");
 		m_counter = 0;
 	}
 
